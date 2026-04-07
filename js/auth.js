@@ -1,4 +1,4 @@
-const AUTH_URL = 'https://localhost:7027/api/Auth/login';
+// Auth URL centralizada en config.js
 
 const loginForm = document.getElementById('loginForm');
 const errorMessage = document.getElementById('errorMessage');

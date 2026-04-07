@@ -1,5 +1,4 @@
-const API_URL = 'https://localhost:7027/api/Movies';
-const IMAGE_BASE_URL = 'https://image.tmdb.org/t/p/w500';
+// Configuración centralizada en config.js
 
 let movies = [];
 let currentPage = 1;
