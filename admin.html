@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - UIA Streaming</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { brand: { red: '#e50914', dark: '#141414' } }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-dark text-white min-h-screen">
+    <nav class="bg-black px-6 py-4 flex justify-between items-center border-b border-gray-800">
+        <div class="flex items-center gap-4">
+            <span class="text-brand-red font-black text-2xl tracking-tighter">UIA ADMIN</span>
+            <span class="text-gray-600">|</span>
+            <span id="userNameDisplay" class="text-sm font-medium text-gray-400"></span>
+        </div>
+        <div class="flex gap-4">
+            <a href="index.html" class="text-gray-400 hover:text-white transition-colors text-sm py-2">Ver Sitio</a>
+            <button id="logoutBtn" class="bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded text-sm transition-colors">Cerrar Sesión</button>
+        </div>
+    </nav>
+
+    <main class="p-6 lg:p-12">
+        <div class="flex justify-between items-end mb-8">
+            <div>
+                <h1 class="text-3xl font-bold">Gestión de Catálogo</h1>
+                <p class="text-gray-500 mt-1 text-sm">Añade, edita o elimina películas de la base de datos.</p>
+            </div>
+            <button id="addMovieBtn" class="bg-brand-red hover:bg-red-700 text-white px-6 py-2 rounded font-bold shadow-lg transition-transform active:scale-95">
+                + Nueva Película
+            </button>
+        </div>
+
+        <!-- Tabla de Películas -->
+        <div class="bg-black/40 rounded-xl border border-gray-800 overflow-hidden">
+            <table class="w-full text-left text-sm">
+                <thead class="bg-gray-900/50 text-gray-400 uppercase text-[10px] tracking-widest border-b border-gray-800">
+                    <tr>
+                        <th class="px-6 py-4">Póster</th>
+                        <th class="px-6 py-4">Título</th>
+                        <th class="px-6 py-4">Año</th>
+                        <th class="px-6 py-4">Duración</th>
+                        <th class="px-6 py-4 text-right">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="adminMoviesTable" class="divide-y divide-gray-800">
+                    <!-- Filas dinámicas -->
+                </tbody>
+            </table>
+            
+            <div id="tableLoading" class="py-20 flex flex-col items-center">
+                <div class="animate-spin rounded-full h-8 w-8 border-t-2 border-brand-red mb-3"></div>
+                <p class="text-gray-500">Cargando datos...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Simple para Agregar (Funcionalidad pendiente básica) -->
+    <div id="movieModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4">
+        <div class="bg-gray-900 border border-gray-700 rounded-xl max-w-lg w-full p-8 shadow-2xl">
+            <h2 class="text-2xl font-bold mb-6">Detalles de Película</h2>
+            <form id="movieForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 mb-1 uppercase">Título</label>
+                    <input type="text" id="mTitle" required class="w-full bg-gray-800 border border-gray-700 rounded p-2 focus:border-brand-red outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 mb-1 uppercase">Año</label>
+                        <input type="number" id="mYear" required class="w-full bg-gray-800 border border-gray-700 rounded p-2 focus:border-brand-red outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 mb-1 uppercase">Duración (min)</label>
+                        <input type="number" id="mDuration" required class="w-full bg-gray-800 border border-gray-700 rounded p-2 focus:border-brand-red outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 mb-1 uppercase">Sinopsis</label>
+                    <textarea id="mSynopsis" rows="3" class="w-full bg-gray-800 border border-gray-700 rounded p-2 focus:border-brand-red outline-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-3 mt-8">
+                    <button type="button" id="closeModal" class="px-5 py-2 text-gray-400 hover:text-white transition-colors">Cancelar</button>
+                    <button type="submit" class="bg-brand-red hover:bg-red-700 px-6 py-2 rounded font-bold">Guardar Película</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
